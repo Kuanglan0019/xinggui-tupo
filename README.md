@@ -8,22 +8,22 @@
 
 ## 下载
 
-GitHub Release `v3.0` 提供两份原始文件：
+GitHub Release `v3.0` 提供两份原始文件。GitHub 会把附件下载名规范化为 ASCII，**文件内容与作者交付的原件逐字节一致**：
 
-| 文件 | 大小（字节） | SHA-256 |
-|---|---:|---|
-| `星轨突破3.0.exe` | 662,990,250 | `5F6B1D2FBD7345DB61590B8D26C3D82AFB33347F34D3E6F867657F627E66F5F3` |
-| `星轨突破3.0-DSH工程移交.zip` | 1,447,781,767 | `D8399F8A2136E29A003FF3174F3F2786446CB375EB673A6C5693173D0E7A1E5D` |
+| GitHub 下载名 | 对应原始文件 | 大小（字节） | SHA-256 |
+|---|---|---:|---|
+| `xinggui-tupo-3.0.exe` | `星轨突破3.0.exe` | 662,990,250 | `5F6B1D2FBD7345DB61590B8D26C3D82AFB33347F34D3E6F867657F627E66F5F3` |
+| `xinggui-tupo-3.0-dsh-handover.zip` | `星轨突破3.0-DSH工程移交.zip` | 1,447,781,767 | `D8399F8A2136E29A003FF3174F3F2786446CB375EB673A6C5693173D0E7A1E5D` |
 
-- **星轨突破3.0.exe**：独立自解包入口。首次运行会在 `%LOCALAPPDATA%\OrbitFinal\3.0` 下释放约 900 MB，请预留至少 1.2 GB 空间。支持 `--verify` 复核解包文件。
-- **星轨突破3.0-DSH工程移交.zip**：工程源码、打包成品、资源来源记录和实测材料。解压后可运行 `Windows/Level2Remix.exe`；接手与构建说明首先看压缩包根目录的 `DSH-先读我.md`。
+- **`xinggui-tupo-3.0.exe`**：独立自解包入口。首次运行会在 `%LOCALAPPDATA%\OrbitFinal\3.0` 下释放约 900 MB，请预留至少 1.2 GB 空间。支持 `--verify` 复核解包文件。
+- **`xinggui-tupo-3.0-dsh-handover.zip`**：工程源码、打包成品、资源来源记录和实测材料。解压后可运行 `Windows/Level2Remix.exe`；接手与构建说明首先看压缩包根目录的 `DSH-先读我.md`。
 
 **Gitee 下载提示**：Gitee 社区版限制单个发行版附件不超过 100 MB、单仓库附件总计不超过 1 GB，因此 Gitee Release 将原始 EXE 无损拆为 7 个分卷（另附合并脚本）；工程移交 ZIP 原件超出 Gitee 单仓库限额，请从 GitHub Release 下载。
 
 ## 运行
 
 - 平台：Windows 64 位；启动器未签名，依赖 Windows .NET Framework 4.x 与 UE 游戏运行库。
-- 直接双击 `星轨突破3.0.exe`，或在解压工程移交包后运行 `Windows/Level2Remix.exe`。
+- 直接双击下载的 EXE，或在解压工程移交包后运行 `Windows/Level2Remix.exe`。
 - 默认进入五关战役；工程包说明记录 `-Short -Story` 可走原短线。
 - 存档位于各自版本的 `Saved/Final30.route`；单文件版和工程版目录独立。2.9 存档保留，不自动迁移。
 
@@ -81,13 +81,13 @@ GitHub Release `v3.0` 提供两份原始文件：
 在 PowerShell 中核对原始 EXE：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\星轨突破3.0.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\xinggui-tupo-3.0.exe'
 ```
 
 原始工程 ZIP：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\星轨突破3.0-DSH工程移交.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\xinggui-tupo-3.0-dsh-handover.zip'
 ```
 
 完整校验值在 [`SHA256SUMS.txt`](SHA256SUMS.txt)。
